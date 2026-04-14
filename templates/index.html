@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Accueil | Brain MRI Lab{% endblock %}
+{% block hero_title %}Methodes De Classification{% endblock %}
+{% block hero_eyebrow_block %}{% endblock %}
+{% block hero_subtitle_block %}{% endblock %}
+
+{% block content %}
+<section class="dashboard-hud">
+    <article class="hud-card hud-card-feature">
+        <div class="hud-card-header">
+            <span class="hud-code">MODULE A-01</span>
+            <span class="hud-status">ACTIVE</span>
+        </div>
+        <div class="hud-meta-list">
+            <div><span>Function</span><strong>Classification + Segmentation</strong></div>
+            <div><span>Mode</span><strong>4 classes</strong></div>
+        </div>
+        <p class="hud-copy">Pipeline complet du script original avec pretraitement, segmentation, nuages de points, evaluation et navigation par classe.</p>
+        <div class="hud-tags">
+            {% for item in classes %}
+                <span>{{ item }}</span>
+            {% endfor %}
+        </div>
+        <a class="hud-action" href="{{ url_for('method_page', method_name='kmeans') }}">Ouvrir CAMU</a>
+    </article>
+
+    <article class="hud-card">
+        <div class="hud-card-header">
+            <span class="hud-code">MODULE B-02</span>
+            <span class="hud-status">BINARY</span>
+        </div>
+        <div class="hud-meta-list">
+            <div><span>Output</span><strong>Tumor / No Tumor</strong></div>
+            <div><span>Mode</span><strong>Prediction upload</strong></div>
+        </div>
+        <p class="hud-copy">Variante binaire du K-Means pour determiner seulement la presence ou l'absence de tumeur, sans distinguer le type.</p>
+        <a class="hud-action" href="{{ url_for('method_page', method_name='kmeans2') }}">Ouvrir K-Means k=2</a>
+    </article>
+
+    <article class="hud-card">
+        <div class="hud-card-header">
+            <span class="hud-code">MODULE C-03</span>
+            <span class="hud-status">NN</span>
+        </div>
+        <div class="hud-meta-list">
+            <div><span>Function</span><strong>Training + Prediction</strong></div>
+            <div><span>Mode</span><strong>CNN MRI upload</strong></div>
+        </div>
+        <p class="hud-copy">Architecture CNN avec courbes Accuracy, Loss, matrice de confusion et prediction par image MRI envoyee par l'utilisateur.</p>
+        <a class="hud-action hud-action-alt" href="{{ url_for('method_page', method_name='cnn') }}">Ouvrir CNN</a>
+    </article>
+
+    <article class="hud-card">
+        <div class="hud-card-header">
+            <span class="hud-code">MODULE D-04</span>
+            <span class="hud-status">TREE</span>
+        </div>
+        <div class="hud-meta-list">
+            <div><span>Function</span><strong>Hierarchical clustering</strong></div>
+            <div><span>Mode</span><strong>Dendrogram + Evaluation</strong></div>
+        </div>
+        <p class="hud-copy">Classification ascendante hierarchique avec dendrogramme, visualisation PCA, segmentation et galerie par cluster.</p>
+        <a class="hud-action" href="{{ url_for('method_page', method_name='cah') }}">Ouvrir CAH</a>
+    </article>
+</section>
+
+<section class="hud-dataset-panel">
+    <div class="hud-dataset-header">
+        <span class="hud-code">DATA / MRI SOURCES</span>
+        <span class="hud-status">LINKED</span>
+    </div>
+    <div class="hud-dataset-grid">
+        <div class="hud-dataset-block">
+            <strong>Training</strong>
+            <code>C:\Users\pc\Downloads\Training</code>
+        </div>
+        <div class="hud-dataset-block">
+            <strong>Testing</strong>
+            <code>C:\Users\pc\Downloads\Testing</code>
+        </div>
+    </div>
+</section>
+{% endblock %}

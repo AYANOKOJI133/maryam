@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page app-page theme-page" style="--theme-accent: {{ theme.accent if theme else '#efb363' }}; --theme-soft: {{ theme.soft if theme else 'rgba(239,179,99,0.18)' }}; --theme-edge: {{ theme.edge if theme else 'rgba(239,179,99,0.32)' }};">
+    {% if error %}
+    <div class="alert">{{ error }}</div>
+    {% else %}
+    <div class="page-head">
+        <div>
+            <p class="eyebrow">Troisieme page</p>
+            <h1>{{ title }}</h1>
+            <p class="lead compact">{{ subtitle }} Vibe : {{ theme.name if theme else 'Cluster' }}. {{ theme.description if theme else '' }}</p>
+        </div>
+        <a href="{{ url_for('analysis') }}" class="ghost">Retour analyse</a>
+    </div>
+
+    <section class="card themed-card">
+        <div class="section-head">
+            <div>
+                <p class="section-tag">{{ total }} chansons</p>
+                <h2>Liste du cluster</h2>
+            </div>
+        </div>
+        <div class="song-grid large-grid">
+            {% for song in songs %}
+            <article class="song-card">
+                <h3>{{ song.title }}</h3>
+                <p>{{ song.artist_name }}</p>
+                <small>{{ song.album_name }}</small>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</section>
+{% endblock %}

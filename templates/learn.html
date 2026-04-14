@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Neurovista | Learn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="learn-body learn-fullscreen-body">
+    <main class="learn-fullscreen">
+        <img
+            class="learn-fullscreen-image"
+            src="{{ url_for('static', filename='img/brain-learn-reference.png') }}"
+            alt="Infographie du cerveau">
+
+        <nav class="learn-floating-nav">
+            <a class="learn-floating-link" href="{{ url_for('landing') }}">HOME</a>
+            <a class="learn-floating-link" href="{{ url_for('index') }}">MENU</a>
+        </nav>
+    </main>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<section class="page app-page embedded-analysis" id="explore">
+    <div class="explore-anchor" aria-hidden="true"></div>
+    <div class="page-head" id="analysis-start">
+        <div>
+            <p class="eyebrow">Analyse musicale</p>
+            <h1>Recommandation, clusters et exploration</h1>
+        </div>
+        {% if request.path != '/' %}
+        <a href="{{ url_for('home') }}" class="ghost">Retour accueil</a>
+        {% endif %}
+    </div>
+
+    {% if error %}
+    <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    <div class="screen-grid">
+        <div class="analysis-left-stack">
+            <section class="card hero-panel-wide">
+                <div class="section-head">
+                    <div>
+                        <p class="section-tag">K-means</p>
+                        <h2>Recherche par nom de chanson</h2>
+                    </div>
+                </div>
+                {% if not kmeans_ready %}
+                <p class="section-copy">Charge K-means pour activer la recherche par chanson et les clusters associes.</p>
+                <a href="{{ url_for('analysis', load_kmeans=1) }}" class="cta">Charger K-means</a>
+                {% endif %}
+                {% if kmeans_error %}
+                <div class="alert">{{ kmeans_error }}</div>
+                {% endif %}
+                {% if kmeans_ready %}
+                <form method="get" action="{{ url_for('analysis') if request.path != '/' else url_for('home') }}" class="search-form">
+                    <input type="hidden" name="load_kmeans" value="1">
+                    <input type="text" name="song_query" placeholder="Exemple : Feel Good Inc." value="{{ song_query }}">
+                    <button type="submit" class="cta">Trouver</button>
+                </form>
+                {% if search_error %}
+                <div class="alert">{{ search_error }}</div>
+                {% endif %}
+                {% if search_result %}
+                <div class="focus-song">
+                    <span>Chanson trouvee</span>
+                    <h3>{{ search_result.title }}</h3>
+                    <p>{{ search_result.artist_name }} · {{ search_result.album_name }}</p>
+                    <strong>Cluster K-means {{ search_result.cluster }}</strong>
+                </div>
+                {% endif %}
+                {% if title_recommendations %}
+                <div class="song-grid">
+                    {% for song in title_recommendations %}
+                    <article class="song-card">
+                        <span>Distance {{ song.distance }}</span>
+                        <h3>{{ song.title }}</h3>
+                        <p>{{ song.artist_name }}</p>
+                        <small>{{ song.album_name }}</small>
+                    </article>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% endif %}
+            </section>
+
+            <div class="cluster-sections cluster-sections-inline">
+                <section class="card">
+                    <div class="section-head">
+                        <div>
+                            <p class="section-tag">K-means</p>
+                            <h2>Clusters disponibles</h2>
+                        </div>
+                    </div>
+                    {% if not kmeans_ready %}
+                    <a href="{{ url_for('analysis', load_kmeans=1) }}" class="cta">Charger les clusters K-means</a>
+                    {% else %}
+                    <div class="cluster-button-grid">
+                        {% for cluster in kmeans_clusters %}
+                        <a
+                            href="{{ url_for('cluster_detail', method='kmeans', cluster_id=cluster.id) }}"
+                            class="cluster-pill"
+                            style="--cluster-accent: {{ themes['kmeans'][cluster.id]['accent'] }}; --cluster-soft: {{ themes['kmeans'][cluster.id]['soft'] }}; --cluster-edge: {{ themes['kmeans'][cluster.id]['edge'] }};">
+                            <strong>Cluster {{ cluster.id }}</strong>
+                            <small>{{ themes['kmeans'][cluster.id]['name'] }}</small>
+                            <em>{{ themes['kmeans'][cluster.id]['description'] }}</em>
+                            <span>{{ cluster.count }} chansons</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </section>
+
+                <section class="card">
+                    <div class="section-head">
+                        <div>
+                            <p class="section-tag">CAH</p>
+                            <h2>Clusters automatiques</h2>
+                        </div>
+                    </div>
+                    <p class="section-copy">
+                        La CAH exacte sur toute la base est plus lourde. On la lance seulement quand tu la demandes, pour que le site reste rapide.
+                    </p>
+                    {% if not cah_ready %}
+                    <a href="{{ url_for('analysis', load_cah=1) }}" class="cta">Lancer la CAH exacte</a>
+                    {% endif %}
+                    {% if cah_error %}
+                    <div class="alert">{{ cah_error }}</div>
+                    {% endif %}
+                    {% if cah_ready %}
+                    <div class="cluster-button-grid">
+                        {% for cluster in cah_clusters %}
+                        <a
+                            href="{{ url_for('cluster_detail', method='cah', cluster_id=cluster.id) }}"
+                            class="cluster-pill alt"
+                            style="--cluster-accent: {{ themes['cah'][cluster.id]['accent'] }}; --cluster-soft: {{ themes['cah'][cluster.id]['soft'] }}; --cluster-edge: {{ themes['cah'][cluster.id]['edge'] }};">
+                            <strong>Cluster {{ cluster.id }}</strong>
+                            <small>{{ themes['cah'][cluster.id]['name'] }}</small>
+                            <em>{{ themes['cah'][cluster.id]['description'] }}</em>
+                            <span>{{ cluster.count }} chansons</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </section>
+
+                <section class="card">
+                    <div class="section-head">
+                        <div>
+                            <p class="section-tag">Neural Network</p>
+                            <h2>Classes predites</h2>
+                        </div>
+                    </div>
+                    <p class="section-copy">
+                        Le reseau de neurones classe les chansons dans des groupes predits. Chaque bouton ouvre une troisieme page.
+                    </p>
+                    {% if not nn_ready %}
+                    <a href="{{ url_for('analysis', load_nn=1) }}" class="cta">Charger Neural Network</a>
+                    {% endif %}
+                    {% if nn_error %}
+                    <div class="alert">{{ nn_error }}</div>
+                    {% endif %}
+                    {% if nn_ready %}
+                    <div class="cluster-button-grid">
+                        {% for cluster in nn_clusters %}
+                        <a
+                            href="{{ url_for('cluster_detail', method='nn', cluster_id=cluster.id) }}"
+                            class="cluster-pill cool"
+                            style="--cluster-accent: {{ themes['nn'][cluster.id]['accent'] }}; --cluster-soft: {{ themes['nn'][cluster.id]['soft'] }}; --cluster-edge: {{ themes['nn'][cluster.id]['edge'] }};">
+                            <strong>Classe {{ cluster.id }}</strong>
+                            <small>{{ themes['nn'][cluster.id]['name'] }}</small>
+                            <em>{{ themes['nn'][cluster.id]['description'] }}</em>
+                            <span>{{ cluster.count }} chansons</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </section>
+            </div>
+        </div>
+
+        <section class="card criteria-panel">
+            <div class="section-head">
+                <div>
+                    <p class="section-tag">K-means</p>
+                    <h2>Recherche par criteres audio</h2>
+                </div>
+            </div>
+            <form method="get" action="{{ url_for('recommendations') }}" class="criteria-form">
+                {% for feature in feature_columns %}
+                <label>
+                    <span>{{ feature }}</span>
+                    <input
+                        type="number"
+                        step="{{ feature_stats[feature].step }}"
+                        min="{{ feature_stats[feature].min }}"
+                        max="{{ feature_stats[feature].max }}"
+                        name="feature_{{ feature }}"
+                        value="{{ criteria_values.get(feature, feature_stats[feature].mean) }}">
+                </label>
+                {% endfor %}
+                <button type="submit" class="cta full">Ouvrir la page de recommandations</button>
+            </form>
+            <div class="focus-song slim">
+                <span>Nouvelle page dediee</span>
+                <h3>Resultats en plein design</h3>
+                <p>Les chansons proches seront affichees dans une page separee avec un theme couleur adapte au cluster trouve.</p>
+            </div>
+        </section>
+    </div>
+</section>

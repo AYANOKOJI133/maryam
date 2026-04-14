@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+{% block hero_title %}{{ bundle.class_label }}{% endblock %}
+{% block hero_subtitle %}{{ bundle.description }}{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <div class="split-header">
+        <div>
+            <p class="panel-tag">K-Means</p>
+            <h2>Sous-environnement de la classe</h2>
+        </div>
+        <a class="button ghost" href="{{ url_for('method_page', method_name='kmeans') }}">Retour aux 4 classes</a>
+    </div>
+    <div class="meta-row">
+        <span>Classe selectionnee: <code>{{ bundle.class_name }}</code></span>
+        <span class="badge">{{ bundle.sample_count }} images CAMU affichees</span>
+        <span>Total training: {{ bundle.train_total }}</span>
+        {% if bundle.accuracy is not none %}
+            <span class="badge">Accuracy globale: {{ "%.2f"|format(bundle.accuracy) }}%</span>
+        {% endif %}
+    </div>
+    <p>Le code CAMU d'origine ne fait pas d'augmentation d'images. Il fait surtout du <strong>pretraitement</strong> et de la <strong>segmentation</strong>. C'est pourquoi cette page montre clairement les images avant traitement, apres pretraitement, puis le resultat de segmentation pour cette classe.</p>
+</section>
+
+<section class="gallery stage-gallery">
+    {% for sheet in bundle.sheets %}
+        <article class="panel image-panel">
+            <p class="panel-tag">{{ sheet.title }}</p>
+            <h2>{{ sheet.title }}</h2>
+            <p>{{ sheet.caption }}</p>
+            <img class="single-preview" src="{{ url_for('static', filename=sheet.static_path) }}" alt="{{ sheet.title }}">
+        </article>
+    {% endfor %}
+</section>
+
+<section class="panel">
+    <p class="panel-tag">Courbes et nuages</p>
+    <h2>Figures globales liees au K-Means</h2>
+    <div class="gallery gallery-small">
+        {% for image in bundle.focus_images %}
+            <figure class="image-card">
+                <img src="{{ url_for('static', filename=image.static_path) }}" alt="{{ image.title }}">
+                <figcaption>{{ image.title }}</figcaption>
+            </figure>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

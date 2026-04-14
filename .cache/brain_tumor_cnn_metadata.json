@@ -1,0 +1,166 @@
+{
+  "description": "Entrainement CNN base sur le script fourni, avec generation des courbes Accuracy, Loss, matrice de confusion et prediction interactive.",
+  "classes": [
+    "glioma_tumor",
+    "meningioma_tumor",
+    "no_tumor",
+    "pituitary_tumor"
+  ],
+  "train_counts": [
+    {
+      "name": "glioma_tumor",
+      "count": 1727
+    },
+    {
+      "name": "meningioma_tumor",
+      "count": 1735
+    },
+    {
+      "name": "no_tumor",
+      "count": 833
+    },
+    {
+      "name": "pituitary_tumor",
+      "count": 1671
+    }
+  ],
+  "test_counts": [
+    {
+      "name": "glioma_tumor",
+      "count": 100
+    },
+    {
+      "name": "meningioma_tumor",
+      "count": 115
+    },
+    {
+      "name": "no_tumor",
+      "count": 105
+    },
+    {
+      "name": "pituitary_tumor",
+      "count": 74
+    }
+  ],
+  "history": {
+    "accuracy": [
+      0.7692791223526001,
+      0.8721709847450256,
+      0.8920788168907166,
+      0.912824809551239,
+      0.9304274916648865
+    ],
+    "val_accuracy": [
+      0.8467336893081665,
+      0.8601340055465698,
+      0.8994975090026855,
+      0.8894472122192383,
+      0.8701842427253723
+    ],
+    "loss": [
+      0.5892852544784546,
+      0.34593164920806885,
+      0.27573075890541077,
+      0.223129540681839,
+      0.18024176359176636
+    ],
+    "val_loss": [
+      0.4346376955509186,
+      0.38189539313316345,
+      0.31546202301979065,
+      0.3743108808994293,
+      0.3268701136112213
+    ]
+  },
+  "test_accuracy": 0.7563451528549194,
+  "test_loss": 0.7303574681282043,
+  "confusion_matrix": [
+    [
+      44,
+      33,
+      22,
+      1
+    ],
+    [
+      1,
+      97,
+      13,
+      4
+    ],
+    [
+      1,
+      2,
+      101,
+      1
+    ],
+    [
+      1,
+      5,
+      12,
+      56
+    ]
+  ],
+  "classification_report": {
+    "glioma_tumor": {
+      "precision": 0.9361702127659575,
+      "recall": 0.44,
+      "f1-score": 0.5986394557823129,
+      "support": 100.0
+    },
+    "meningioma_tumor": {
+      "precision": 0.708029197080292,
+      "recall": 0.8434782608695652,
+      "f1-score": 0.7698412698412699,
+      "support": 115.0
+    },
+    "no_tumor": {
+      "precision": 0.6824324324324325,
+      "recall": 0.9619047619047619,
+      "f1-score": 0.7984189723320159,
+      "support": 105.0
+    },
+    "pituitary_tumor": {
+      "precision": 0.9032258064516129,
+      "recall": 0.7567567567567568,
+      "f1-score": 0.8235294117647058,
+      "support": 74.0
+    },
+    "accuracy": 0.7563451776649747,
+    "macro avg": {
+      "precision": 0.8074644121825737,
+      "recall": 0.750534944882771,
+      "f1-score": 0.7476072774300762,
+      "support": 394.0
+    },
+    "weighted avg": {
+      "precision": 0.7957728274712034,
+      "recall": 0.7563451776649747,
+      "f1-score": 0.7440884776026073,
+      "support": 394.0
+    }
+  },
+  "images": [
+    {
+      "title": "Accuracy",
+      "file_name": "cnn_accuracy.png",
+      "static_path": "generated/cnn/cnn_accuracy.png"
+    },
+    {
+      "title": "Loss",
+      "file_name": "cnn_loss.png",
+      "static_path": "generated/cnn/cnn_loss.png"
+    },
+    {
+      "title": "Confusion Matrix",
+      "file_name": "cnn_confusion_matrix.png",
+      "static_path": "generated/cnn/cnn_confusion_matrix.png"
+    }
+  ],
+  "training_seconds": 568.42,
+  "notes": [
+    "Architecture reprise du script CNN original.",
+    "Script source de reference: C:\\Users\\pc\\Downloads\\CNN part.py",
+    "Poids ImageNet charges avec succes.",
+    "GPU is not available"
+  ]
+}

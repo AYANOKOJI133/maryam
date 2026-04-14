@@ -1,0 +1,120 @@
+
+╔═══════════════════════════════════════════════════════════════╗
+║  Classification MRI — CAH FROM SCRATCH                    ║
+║  Dendrogramme + Nuages de points (3 phases)               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 1 — Chargement des images MRI
+═════════════════════════════════════════════════════════════════
+  ✔  glioma_tumor → 50 images
+  ✔  meningioma_tumor → 50 images
+  ✔  no_tumor     → 50 images
+  ✔  pituitary_tumor → 50 images
+
+  Total : 200 images  (128×128 px)
+  → Sauvegardé : cah_etape1_images_brutes.png
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 2 — Pré-traitement (flou gaussien + égalisation + norm.)
+═════════════════════════════════════════════════════════════════
+  ... 40/200
+  ... 80/200
+  ... 120/200
+  ... 160/200
+  ... 200/200
+  → Sauvegardé : cah_etape2_pretraitement.png
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 3 — Segmentation avancée (détection tumeur)
+═════════════════════════════════════════════════════════════════
+  → Sauvegardé : cah_etape3_segmentation_tumor.png
+  → Sauvegardé : cah_etape3_segmentation_sain.png
+  → Sauvegardé : cah_etape3_segmentation_classes.png
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 4 — Extraction des features (10 features/image)
+═════════════════════════════════════════════════════════════════
+  ✔  200 images × 10 features extraites
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 5 — CAH (Ward) from scratch — k=4
+═════════════════════════════════════════════════════════════════
+
+  CAH (ward) — 200 points, 199 fusions à effectuer...
+  Calcul de la matrice de distances initiale...
+  ... fusion 1/196 | dist=0.0000 | clusters restants=199
+  ... fusion 21/196 | dist=0.4306 | clusters restants=179
+  ... fusion 41/196 | dist=0.5994 | clusters restants=159
+  ... fusion 61/196 | dist=0.7616 | clusters restants=139
+  ... fusion 81/196 | dist=0.9909 | clusters restants=119
+  ... fusion 101/196 | dist=1.2407 | clusters restants=99
+  ... fusion 121/196 | dist=1.5513 | clusters restants=79
+  ... fusion 141/196 | dist=1.9229 | clusters restants=59
+  ... fusion 161/196 | dist=2.8261 | clusters restants=39
+  ... fusion 181/196 | dist=5.0274 | clusters restants=19
+  ✔  CAH terminée. 4 clusters finaux.
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 6 — Dendrogramme (visualisation hiérarchie)
+═════════════════════════════════════════════════════════════════
+  → Sauvegardé : cah_etape6_dendrogramme.png
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 6 — VRAI Dendrogramme (style arbre)
+═════════════════════════════════════════════════════════════════
+  → Sauvegardé : cah_dendrogramme_reel.png
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 7 — Nuages de points : Brut → CAH → Vrais labels
+═════════════════════════════════════════════════════════════════
+  → Sauvegardé : cah_etape7_nuages_3phases.png  (accuracy=55.5%)
+  → Sauvegardé : cah_etape7b_correct_incorrect.png
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 8 — Évaluation finale
+═════════════════════════════════════════════════════════════════
+
+  Accuracy globale : 55.5%
+  Classe         Precision    Recall        F1
+  ───────────────────────────────────────────
+  glioma_tumor        0.0%       0.0%       0.0%
+  meningioma_tumor     78.3%      94.0%      85.5%
+  no_tumor           57.6%      38.0%      45.8%
+  pituitary_tumor     42.9%      90.0%      58.1%
+  → Sauvegardé : cah_etape8_evaluation.png
+  → Sauvegardé : cah_etape8_galerie.png
+
+═════════════════════════════════════════════════════════════════
+  CORRESPONDANCE CLUSTERS CAH → CLASSES RÉELLES
+═════════════════════════════════════════════════════════════════
+
+  Cluster CAH    Classe assignée      Précision
+  ────────────────────────────────────────────────────
+  Cluster 0  →  glioma_tumor     0.0%  (0/2 images)
+  Cluster 1  →  no_tumor         57.6%  (19/33 images)
+  Cluster 2  →  pituitary_tumor  42.9%  (45/105 images)
+  Cluster 3  →  meningioma_tumor 78.3%  (47/60 images)
+
+  Accuracy globale : 55.5%
+
+  NOMS DES CLASSES POUR TON INTERFACE :
+  ────────────────────────────────────────────────────
+  Classe 0  →  glioma_tumor     : Tumeur gliale (maligne)
+  Classe 1  →  meningioma_tumor : Tumeur des méninges (souvent bénigne)
+  Classe 2  →  no_tumor         : Cerveau sain — aucune tumeur détectée
+  Classe 3  →  pituitary_tumor  : Tumeur de l'hypophyse
+
+═════════════════════════════════════════════════════════════════
+  ✅  Pipeline CAH terminé ! Fichiers générés :
+  → cah_etape1_images_brutes.png
+  → cah_etape2_pretraitement.png
+  → cah_etape3_segmentation_tumor.png
+  → cah_etape3_segmentation_sain.png
+  → cah_etape3_segmentation_classes.png
+  → cah_etape6_dendrogramme.png
+  → cah_etape7_nuages_3phases.png
+  → cah_etape7b_correct_incorrect.png
+  → cah_etape8_evaluation.png
+  → cah_etape8_galerie.png
+═════════════════════════════════════════════════════════════════

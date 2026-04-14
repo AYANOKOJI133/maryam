@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Brain Tumor MRI Interface{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <a class="brand" href="{{ url_for('landing') }}">Brain MRI Lab</a>
+            <div class="hero-copy">
+                {% block hero_eyebrow_block %}
+                <p class="eyebrow">{% block hero_eyebrow %}Flask interface{% endblock %}</p>
+                {% endblock %}
+                <h1>{% block hero_title %}Traitement, segmentation et classification{% endblock %}</h1>
+                {% block hero_subtitle_block %}
+                <p class="subtitle">{% block hero_subtitle %}Une interface unique pour vos deux approches: CAMU/K-Means et Neural Network.{% endblock %}</p>
+                {% endblock %}
+            </div>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <section class="flash-stack">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

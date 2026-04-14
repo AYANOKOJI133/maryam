@@ -1,0 +1,97 @@
+
+╔═══════════════════════════════════════════════════════════════╗
+║   Classification MRI — K-Means FROM SCRATCH               ║
+║   Segmentation avancée + Nuages de points (3 phases)      ║
+╚═══════════════════════════════════════════════════════════════╝
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 1 — Chargement des images MRI
+═════════════════════════════════════════════════════════════════
+  ✔  glioma_tumor → 50 images
+  ✔  meningioma_tumor → 50 images
+  ✔  no_tumor     → 50 images
+  ✔  pituitary_tumor → 50 images
+
+  Total : 200 images  (128×128 px, niveaux de gris)
+  → Sauvegardé : etape1_images_brutes.png
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 2 — Pré-traitement (flou gaussien + égalisation + norm.)
+═════════════════════════════════════════════════════════════════
+  ... 30/200
+  ... 60/200
+  ... 90/200
+  ... 120/200
+  ... 150/200
+  ... 180/200
+  → Sauvegardé : etape2_pretraitement.png
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 3 — Segmentation avancée (détection de la tumeur)
+═════════════════════════════════════════════════════════════════
+  → Sauvegardé : etape3_segmentation_tumor.png
+  → Sauvegardé : etape3_segmentation_sain.png
+  → Sauvegardé : etape3_segmentation_classes.png
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 4 — Extraction des features (10 features/image)
+═════════════════════════════════════════════════════════════════
+  ✔  200 images × 10 features
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 5a — Méthode du coude (K optimal)
+═════════════════════════════════════════════════════════════════
+  ✔  Convergence à l'itération 2
+  k=2  inertie=1724.72
+  ✔  Convergence à l'itération 6
+  k=3  inertie=1189.41
+  ✔  Convergence à l'itération 20
+  k=4  inertie=949.43
+  ✔  Convergence à l'itération 9
+  k=5  inertie=859.41
+  ✔  Convergence à l'itération 5
+  k=6  inertie=751.83
+  ✔  Convergence à l'itération 8
+  k=7  inertie=682.23
+  ✔  Convergence à l'itération 7
+  k=8  inertie=648.89
+  → Sauvegardé : etape5a_coude.png
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 5b — K-Means (k=4) from scratch
+═════════════════════════════════════════════════════════════════
+  ✔  Convergence à l'itération 20
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 6 — Nuages de points : Brut → K-Means → Vrais labels
+═════════════════════════════════════════════════════════════════
+  → Sauvegardé : etape6_nuages_3phases.png  (accuracy=54.5%)
+  → Sauvegardé : etape6b_correct_vs_incorrect.png
+
+═════════════════════════════════════════════════════════════════
+  ÉTAPE 7 — Évaluation finale
+═════════════════════════════════════════════════════════════════
+
+  Accuracy globale : 54.5%
+  Classe         Precision    Recall        F1
+  ───────────────────────────────────────────
+  glioma_tumor        0.0%       0.0%       0.0%
+  meningioma_tumor     67.6%      92.0%      78.0%
+  no_tumor           54.1%      40.0%      46.0%
+  pituitary_tumor     46.2%      86.0%      60.1%
+  → Sauvegardé : etape7_evaluation.png
+  → Sauvegardé : etape7_galerie.png
+
+═════════════════════════════════════════════════════════════════
+  ✅  Pipeline terminé ! Fichiers générés :
+  → etape1_images_brutes.png
+  → etape2_pretraitement.png
+  → etape3_segmentation_tumor.png
+  → etape3_segmentation_sain.png
+  → etape3_segmentation_classes.png
+  → etape5a_coude.png
+  → etape6_nuages_3phases.png
+  → etape6b_correct_vs_incorrect.png
+  → etape7_evaluation.png
+  → etape7_galerie.png
+═════════════════════════════════════════════════════════════════

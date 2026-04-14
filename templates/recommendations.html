@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page app-page theme-page" style="--theme-accent: {{ theme.accent if theme else '#efb363' }}; --theme-soft: {{ theme.soft if theme else 'rgba(239,179,99,0.18)' }}; --theme-edge: {{ theme.edge if theme else 'rgba(239,179,99,0.32)' }};">
+    {% if error %}
+    <div class="alert">{{ error }}</div>
+    {% else %}
+    <div class="page-head">
+        <div>
+            <p class="eyebrow">Recommandations par criteres</p>
+            <h1>Cluster K-means {{ cluster_id }} · {{ theme.name }}</h1>
+            <p class="lead compact">{{ theme.description }} Les chansons ci-dessous sont ordonnees de la plus proche a la plus eloignee selon les valeurs audio que tu as choisies.</p>
+        </div>
+        <a href="{{ url_for('analysis') }}" class="ghost">Retour analyse</a>
+    </div>
+
+    <section class="card themed-card">
+        <div class="section-head">
+            <div>
+                <p class="section-tag">Profil audio choisi</p>
+                <h2>Valeurs utilisees</h2>
+            </div>
+        </div>
+        <div class="value-grid">
+            {% for key, value in criteria_values.items() %}
+            <div class="value-chip">
+                <span>{{ key }}</span>
+                <strong>{{ value }}</strong>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="card themed-card">
+        <div class="section-head">
+            <div>
+                <p class="section-tag">{{ songs|length }} chansons</p>
+                <h2>Resultats les plus proches</h2>
+            </div>
+        </div>
+        <div class="song-grid large-grid">
+            {% for song in songs %}
+            <article class="song-card">
+                <span>Distance {{ song.distance }}</span>
+                <h3>{{ song.title }}</h3>
+                <p>{{ song.artist_name }}</p>
+                <small>{{ song.album_name }}</small>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</section>
+{% endblock %}

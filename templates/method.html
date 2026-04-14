@@ -1,0 +1,396 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }} | Brain MRI Lab{% endblock %}
+{% block hero_title %}{{ page_title }}{% endblock %}
+{% block hero_subtitle %}{{ bundle.description }}{% endblock %}
+{% block hero_eyebrow %}{% endblock %}
+{% block hero_subtitle_block %}{% endblock %}
+
+{% block content %}
+<section class="dashboard-hud method-hud">
+    <article class="hud-card">
+        <div class="hud-card-header">
+            <span class="hud-code">CLASS MAP</span>
+            <span class="hud-status">LIVE</span>
+        </div>
+        <ul class="clean-list">
+            {% for item in classes %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+    </article>
+
+    <article class="hud-card">
+        <div class="hud-card-header">
+            <span class="hud-code">DATA VOLUMES</span>
+            <span class="hud-status">SYNC</span>
+        </div>
+        <div class="dataset-grid">
+            <div>
+                <h3>Training</h3>
+                <ul class="clean-list compact">
+                    {% for item in bundle.train_counts %}
+                        <li>{{ item.name }} <strong>{{ item.count }}</strong></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div>
+                <h3>Testing</h3>
+                <ul class="clean-list compact">
+                    {% for item in bundle.test_counts %}
+                        <li>{{ item.name }} <strong>{{ item.count }}</strong></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </article>
+</section>
+
+{% if method_name == "kmeans" %}
+<section class="hud-card method-block">
+    <div class="hud-card-header">
+        <span class="hud-code">K-MEANS / K=4</span>
+        <span class="hud-status">ACTIVE</span>
+    </div>
+    {% if bundle.accuracy is not none %}
+    <div class="meta-row">
+        <span class="badge">Accuracy globale: {{ "%.2f"|format(bundle.accuracy) }}%</span>
+    </div>
+    {% endif %}
+    <p>Le pipeline CAMU travaille ici avec <strong>4 classes</strong>. Cliquez sur une case pour ouvrir le sous-environnement de la classe choisie et voir les images avant traitement, apres pretraitement, la segmentation et les figures globales du K-Means.</p>
+    <div class="class-grid">
+        {% for class_name in classes %}
+            <a class="class-card" href="{{ url_for('kmeans_class_page', class_name=class_name) }}">
+                <span class="class-card-tag">Classe {{ loop.index }}</span>
+                <strong>{{ class_name }}</strong>
+                <span>Ouvrir les images et les resultats de cette classe</span>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="hud-card method-block">
+    <div class="hud-card-header">
+        <span class="hud-code">GLOBAL FIGURES</span>
+        <span class="hud-status">READY</span>
+    </div>
+    {% set split_index = (bundle.images|length + 1) // 2 %}
+    {% set left_images = bundle.images[:split_index] %}
+    {% set right_images = bundle.images[split_index:] %}
+    <div class="kmeans2-steps-layout">
+        <div class="kmeans2-steps-column">
+            {% for image in left_images %}
+            <figure class="image-card kmeans2-step-card">
+                <img src="{{ url_for('static', filename=image.static_path) }}" alt="{{ image.title }}">
+                <figcaption>{{ image.title }}</figcaption>
+            </figure>
+            {% endfor %}
+        </div>
+        <div class="kmeans2-steps-divider" aria-hidden="true"></div>
+        <div class="kmeans2-steps-column">
+            {% for image in right_images %}
+            <figure class="image-card kmeans2-step-card">
+                <img src="{{ url_for('static', filename=image.static_path) }}" alt="{{ image.title }}">
+                <figcaption>{{ image.title }}</figcaption>
+            </figure>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="hud-card method-block">
+    <div class="hud-card-header">
+        <span class="hud-code">CONSOLE LOG</span>
+        <span class="hud-status">RAW</span>
+    </div>
+    <pre class="console">{{ bundle.log_text }}</pre>
+</section>
+{% endif %}
+
+{% if method_name == "cah" %}
+<section class="hud-card method-block">
+    <div class="hud-card-header">
+        <span class="hud-code">CAH TREE</span>
+        <span class="hud-status">ACTIVE</span>
+    </div>
+    {% if bundle.accuracy is not none %}
+    <div class="meta-row">
+        <span class="badge">Accuracy globale: {{ "%.2f"|format(bundle.accuracy) }}%</span>
+    </div>
+    {% endif %}
+    <p>Cette methode affiche le pipeline CAH complet: pretraitement, segmentation, dendrogramme, nuages de points, evaluation et galeries par cluster.</p>
+    {% set split_index = (bundle.images|length + 1) // 2 %}
+    {% set left_images = bundle.images[:split_index] %}
+    {% set right_images = bundle.images[split_index:] %}
+    <div class="kmeans2-steps-layout">
+        <div class="kmeans2-steps-column">
+            {% for image in left_images %}
+            <figure class="image-card kmeans2-step-card">
+                <img src="{{ url_for('static', filename=image.static_path) }}" alt="{{ image.title }}">
+                <figcaption>{{ image.title }}</figcaption>
+            </figure>
+            {% endfor %}
+        </div>
+        <div class="kmeans2-steps-divider" aria-hidden="true"></div>
+        <div class="kmeans2-steps-column">
+            {% for image in right_images %}
+            <figure class="image-card kmeans2-step-card">
+                <img src="{{ url_for('static', filename=image.static_path) }}" alt="{{ image.title }}">
+                <figcaption>{{ image.title }}</figcaption>
+            </figure>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="hud-card method-block">
+    <div class="hud-card-header">
+        <span class="hud-code">CONSOLE LOG</span>
+        <span class="hud-status">RAW</span>
+    </div>
+    <pre class="console">{{ bundle.log_text }}</pre>
+</section>
+{% endif %}
+
+{% if method_name == "kmeans2" %}
+<section class="hud-card method-block">
+    <div class="split-header">
+        <div>
+            <div class="hud-card-header">
+                <span class="hud-code">K-MEANS / K=2</span>
+                <span class="hud-status">BINARY</span>
+            </div>
+        </div>
+        <form method="post" action="{{ url_for('method_page', method_name='kmeans2') }}">
+            <input type="hidden" name="action" value="rerun">
+            <button class="button ghost" type="submit">Relancer K-Means k=2</button>
+        </form>
+    </div>
+    <div class="meta-row">
+        {% if bundle.accuracy is not none %}
+            <span class="badge">Accuracy globale: {{ "%.2f"|format(bundle.accuracy) }}%</span>
+        {% endif %}
+    </div>
+    <p>Cette variante utilise deux classes finales seulement: <strong>tumor</strong> et <strong>no_tumor</strong>. Elle reprend le pipeline K-Means et ajoute une prediction sur image MRI envoyee par l'utilisateur.</p>
+    {% set split_index = (bundle.images|length + 1) // 2 %}
+    {% set left_images = bundle.images[:split_index] %}
+    {% set right_images = bundle.images[split_index:] %}
+    <div class="kmeans2-steps-layout">
+        <div class="kmeans2-steps-column">
+            {% for image in left_images %}
+                <figure class="image-card kmeans2-step-card">
+                    <img src="{{ url_for('static', filename=image.static_path) }}" alt="{{ image.title }}">
+                    <figcaption>{{ image.title }}</figcaption>
+                </figure>
+            {% endfor %}
+        </div>
+        <div class="kmeans2-steps-divider" aria-hidden="true"></div>
+        <div class="kmeans2-steps-column">
+            {% for image in right_images %}
+                <figure class="image-card kmeans2-step-card">
+                    <img src="{{ url_for('static', filename=image.static_path) }}" alt="{{ image.title }}">
+                    <figcaption>{{ image.title }}</figcaption>
+                </figure>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-hud method-hud">
+    <article class="hud-card">
+        <div class="hud-card-header">
+            <span class="hud-code">PREDICTION</span>
+            <span class="hud-status">UPLOAD</span>
+        </div>
+        <form class="upload-form" method="post" action="{{ url_for('kmeans2_predict') }}" enctype="multipart/form-data">
+            <label class="upload-box">
+                <span>Choisir une image</span>
+                <input type="file" name="image" accept=".png,.jpg,.jpeg,.bmp,.jfif,.webp" required>
+            </label>
+            <button class="button" type="submit">Predire tumeur / non tumeur</button>
+        </form>
+    </article>
+
+    <article class="hud-card">
+        <div class="hud-card-header">
+            <span class="hud-code">CONSOLE LOG</span>
+            <span class="hud-status">RAW</span>
+        </div>
+        <pre class="console">{{ bundle.log_text }}</pre>
+    </article>
+</section>
+
+{% if prediction %}
+<section class="dashboard-hud method-hud">
+    <article class="hud-card">
+        <div class="hud-card-header">
+            <span class="hud-code">DIAGNOSTIC</span>
+            <span class="hud-status">{{ prediction.predicted_class|upper }}</span>
+        </div>
+        {% if prediction.prediction_image %}
+            <img class="single-preview" src="{{ url_for('static', filename=prediction.prediction_image) }}" alt="Prediction K-Means k=2">
+        {% else %}
+            <img class="single-preview" src="{{ url_for('static', filename=prediction.uploaded_image) }}" alt="MRI upload">
+        {% endif %}
+        <p class="result-line">Classe predite: <strong>{{ prediction.predicted_class }}</strong></p>
+        <p class="result-line">Cluster assigne: <strong>{{ prediction.cluster_id }}</strong></p>
+    </article>
+
+    <article class="hud-card">
+        <div class="hud-card-header">
+            <span class="hud-code">CLUSTER SCORES</span>
+            <span class="hud-status">READY</span>
+        </div>
+        <ul class="clean-list compact">
+            {% for item in prediction.probabilities %}
+                <li>{{ item.class_name }} <strong>{{ item.percent }}%</strong></li>
+            {% endfor %}
+        </ul>
+        <div class="report-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Classe</th>
+                        <th>Score</th>
+                        <th>Distance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in prediction.probabilities %}
+                        <tr>
+                            <td>{{ item.class_name }}</td>
+                            <td>{{ item.percent }}%</td>
+                            <td>{{ item.distance }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+{% endif %}
+{% endif %}
+
+{% if method_name == "cnn" %}
+<section class="hud-card method-block">
+    <div class="split-header">
+        <div>
+            <div class="hud-card-header">
+                <span class="hud-code">CNN CORE</span>
+                <span class="hud-status">ACTIVE</span>
+            </div>
+        </div>
+        <form method="post" action="{{ url_for('method_page', method_name='cnn') }}">
+            <input type="hidden" name="action" value="retrain">
+            <button class="button ghost" type="submit">Relancer l'entrainement</button>
+        </form>
+    </div>
+    <div class="meta-row">
+        <span class="badge">Test accuracy: {{ "%.2f"|format(bundle.test_accuracy * 100) }}%</span>
+        <span class="badge">Temps: {{ bundle.training_seconds }} s</span>
+    </div>
+    {% if bundle.notes %}
+        <ul class="clean-list note-list">
+            {% for note in bundle.notes %}
+                <li>{{ note }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    {% set split_index = (bundle.images|length + 1) // 2 %}
+    {% set left_images = bundle.images[:split_index] %}
+    {% set right_images = bundle.images[split_index:] %}
+    <div class="kmeans2-steps-layout">
+        <div class="kmeans2-steps-column">
+            {% for image in left_images %}
+            <figure class="image-card kmeans2-step-card">
+                <img src="{{ url_for('static', filename=image.static_path) }}" alt="{{ image.title }}">
+                <figcaption>{{ image.title }}</figcaption>
+            </figure>
+            {% endfor %}
+        </div>
+        <div class="kmeans2-steps-divider" aria-hidden="true"></div>
+        <div class="kmeans2-steps-column">
+            {% for image in right_images %}
+            <figure class="image-card kmeans2-step-card">
+                <img src="{{ url_for('static', filename=image.static_path) }}" alt="{{ image.title }}">
+                <figcaption>{{ image.title }}</figcaption>
+            </figure>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-hud method-hud">
+    <article class="hud-card">
+        <div class="hud-card-header">
+            <span class="hud-code">PREDICTION</span>
+            <span class="hud-status">UPLOAD</span>
+        </div>
+        <form class="upload-form" method="post" action="{{ url_for('cnn_predict') }}" enctype="multipart/form-data">
+            <label class="upload-box">
+                <span>Choisir une image</span>
+                <input type="file" name="image" accept=".png,.jpg,.jpeg,.bmp,.jfif,.webp" required>
+            </label>
+            <button class="button" type="submit">Predire</button>
+        </form>
+    </article>
+
+    <article class="hud-card">
+        <div class="hud-card-header">
+            <span class="hud-code">CLASS REPORT</span>
+            <span class="hud-status">METRICS</span>
+        </div>
+        <div class="report-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Classe</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1-score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for class_name in classes %}
+                        {% set row = bundle.classification_report[class_name] %}
+                        <tr>
+                            <td>{{ class_name }}</td>
+                            <td>{{ "%.3f"|format(row.precision) }}</td>
+                            <td>{{ "%.3f"|format(row.recall) }}</td>
+                            <td>{{ "%.3f"|format(row['f1-score']) }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+</section>
+
+{% if prediction %}
+<section class="dashboard-hud method-hud">
+    <article class="hud-card">
+        <div class="hud-card-header">
+            <span class="hud-code">USER RESULT</span>
+            <span class="hud-status">{{ prediction.predicted_class|upper }}</span>
+        </div>
+        <img class="single-preview" src="{{ url_for('static', filename=prediction.uploaded_image) }}" alt="MRI upload">
+        <p class="result-line">Classe predite: <strong>{{ prediction.predicted_class }}</strong></p>
+        <p class="result-line">Confiance: <strong>{{ prediction.confidence }}%</strong></p>
+    </article>
+
+    <article class="hud-card">
+        <div class="hud-card-header">
+            <span class="hud-code">MODEL SCORES</span>
+            <span class="hud-status">READY</span>
+        </div>
+        <img class="single-preview" src="{{ url_for('static', filename=prediction.chart_image) }}" alt="Prediction chart">
+        <ul class="clean-list compact">
+            {% for item in prediction.probabilities %}
+                <li>{{ item.class_name }} <strong>{{ item.percent }}%</strong></li>
+            {% endfor %}
+        </ul>
+    </article>
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}
